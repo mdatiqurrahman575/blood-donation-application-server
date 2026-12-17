@@ -6,6 +6,8 @@ import { DonationRequestRoutes } from './modules/donationRequest/donationRequest
 import { AuthRoutes } from './modules/auth/auth.route.js';
 import { FundingRoutes } from './modules/funding/funding.route.js';
 import { StatsRoutes } from './modules/stats/stats.route.js';
+import { ChatbotRoutes } from './modules/chatbot/chatbot.route.js';
+
 
 
 
@@ -27,6 +29,8 @@ app.use('/api/donation-requests', DonationRequestRoutes);
 app.use('/api/auth', AuthRoutes);
 app.use('/api/funding', FundingRoutes);
 app.use('/api/stats', StatsRoutes);
+app.use('/api/chatbot', ChatbotRoutes);
+
 
 
 
