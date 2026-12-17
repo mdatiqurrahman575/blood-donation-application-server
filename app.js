@@ -4,6 +4,8 @@ import cookieParser from 'cookie-parser';
 import { UserRoutes } from './modules/user/user.route.js';
 import { DonationRequestRoutes } from './modules/donationRequest/donationRequest.route.js';
 import { AuthRoutes } from './modules/auth/auth.route.js';
+import { FundingRoutes } from './modules/funding/funding.route.js';
+
 
 
 
@@ -21,6 +23,8 @@ app.use(cookieParser());
 app.use('/api/users', UserRoutes);
 app.use('/api/donation-requests', DonationRequestRoutes);
 app.use('/api/auth', AuthRoutes);
+app.use('/api/funding', FundingRoutes);
+
 
 
 
