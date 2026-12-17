@@ -1,13 +1,19 @@
 import express from 'express';
 import { UserControllers } from './user.controller.js';
+import { verifyToken, verifyRole } from '../../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
+// Public Routes
 router.post('/', UserControllers.createUser);
-router.get('/', UserControllers.getAllUsers);
 router.get('/search', UserControllers.searchDonors);
-router.get('/:email', UserControllers.getSingleUser);
-router.patch('/profile/:email', UserControllers.updateUserProfile);
-router.patch('/admin/:id', UserControllers.updateUserRoleOrStatus);
+
+// Protected Routes (Logged-in Users)
+router.get('/:email', verifyToken, UserControllers.getSingleUser);
+router.patch('/profile/:email', verifyToken, UserControllers.updateUserProfile);
+
+// Admin Only Routes
+router.get('/', verifyToken, verifyRole('admin'), UserControllers.getAllUsers);
+router.patch('/admin/:id', verifyToken, verifyRole('admin'), UserControllers.updateUserRoleOrStatus);
 
 export const UserRoutes = router;
