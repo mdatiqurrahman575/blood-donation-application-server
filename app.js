@@ -16,10 +16,16 @@ import { ChatbotRoutes } from './modules/chatbot/chatbot.route.js';
 const app = express();
 
 // Middlewares
-app.use(cors({
-  origin: ['http://localhost:3000'],
-  credentials: true
-}));
+app.use(
+  cors({
+    origin: [
+      'http://localhost:3000',
+      process.env.CLIENT_URL,
+    ].filter(Boolean),
+    credentials: true,
+  })
+);
+
 app.use(express.json());
 app.use(cookieParser());
 
@@ -43,5 +49,35 @@ app.get('/', (req, res) => {
     message: 'Blood Donation Server is running smoothly!'
   });
 });
+
+
+app.use(
+  cors({
+    origin: [
+      'http://localhost:3000',
+      process.env.CLIENT_URL,
+    ].filter(Boolean),
+    credentials: true,
+  })
+);
+
+
+// 404 Not Found Handler
+app.use((req, res, next) => {
+  res.status(404).json({
+    success: false,
+    message: `Route not found: ${req.originalUrl}`,
+  });
+});
+
+// Global Error Handler
+app.use((err, req, res, next) => {
+  const statusCode = err.statusCode || 500;
+  res.status(statusCode).json({
+    success: false,
+    message: err.message || 'Internal Server Error',
+  });
+});
+
 
 export default app;
