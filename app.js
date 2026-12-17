@@ -2,6 +2,8 @@ import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import { UserRoutes } from './modules/user/user.route.js';
+import { DonationRequestRoutes } from './modules/donationRequest/donationRequest.route.js';
+
 
 const app = express();
 
@@ -15,6 +17,8 @@ app.use(cookieParser());
 
 // Application Routes
 app.use('/api/users', UserRoutes);
+app.use('/api/donation-requests', DonationRequestRoutes);
+
 
 // Health Check Route
 app.get('/', (req, res) => {
