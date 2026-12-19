@@ -50,7 +50,7 @@
 // };
 
 import jwt from "jsonwebtoken";
-import User from "../models/user.model.js";
+import User from "../modules/user/user.model.js";
 
 export const verifyToken = async (req, res, next) => {
   try {
@@ -87,22 +87,15 @@ export const verifyToken = async (req, res, next) => {
   }
 };
 
-export const verifyAdmin = (req, res, next) => {
-  if (req.user?.role !== "admin") {
-    return res.status(403).json({
-      success: false,
-      message: "Forbidden! Admin access required.",
-    });
-  }
-  next();
-};
-
-export const verifyAdminOrVolunteer = (req, res, next) => {
-  if (req.user?.role !== "admin" && req.user?.role !== "volunteer") {
-    return res.status(403).json({
-      success: false,
-      message: "Forbidden! Admin or Volunteer access required.",
-    });
-  }
-  next();
+export const verifyRole = (...allowedRoles) => {
+  return (req, res, next) => {
+    if (!req.user || !allowedRoles.includes(req.user.role)) {
+      return res.status(403).json({
+        success: false,
+        message:
+          "Forbidden! You do not have permission to perform this action.",
+      });
+    }
+    next();
+  };
 };
