@@ -10,7 +10,12 @@ router.get('/', verifyToken, FundingControllers.getAllFundings);
 
 // SSLCommerz Callback Routes (Public for payment gateway server)
 router.post('/success/:tranId', FundingControllers.paymentSuccess);
+router.get('/success/:tranId', FundingControllers.paymentSuccess);
+
 router.post('/fail/:tranId', FundingControllers.paymentFail);
+router.get('/fail/:tranId', FundingControllers.paymentFail);
+
 router.post('/cancel/:tranId', FundingControllers.paymentCancel);
+router.get('/cancel/:tranId', FundingControllers.paymentCancel);
 
 export const FundingRoutes = router;

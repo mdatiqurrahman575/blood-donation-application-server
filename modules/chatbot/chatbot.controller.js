@@ -26,7 +26,7 @@ Rules:
 3. Always include a brief disclaimer reminding the user to consult a qualified healthcare professional or doctor for personal medical advice.`;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.5-flash-lite',
       contents: message,
       config: {
         systemInstruction: systemInstruction,
