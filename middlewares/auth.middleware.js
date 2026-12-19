@@ -50,7 +50,7 @@
 // };
 
 import jwt from "jsonwebtoken";
-import User from "../modules/user/user.model.js";
+import { User } from "../modules/user/user.model.js";
 
 export const verifyToken = async (req, res, next) => {
   try {
