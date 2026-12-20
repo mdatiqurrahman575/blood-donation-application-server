@@ -73,12 +73,12 @@ import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import mongoose from "mongoose";
-import authRoutes from "./modules/auth/auth.route.js";
-import userRoutes from "./modules/user/user.route.js";
-import donationRoutes from "./modules/donationRequest/donationRequest.route.js";
-import fundingRoutes from "./modules/funding/funding.route.js";
-import statsRoutes from "./modules/stats/stats.route.js";
-import chatbotRoutes from "./modules/chatbot/chatbot.route.js";
+import { AuthRoutes } from "./modules/auth/auth.route.js";
+import { UserRoutes } from "./modules/user/user.route.js";
+import { DonationRequestRoutes } from "./modules/donationRequest/donationRequest.route.js";
+import { FundingRoutes } from "./modules/funding/funding.route.js";
+import { StatsRoutes } from "./modules/stats/stats.route.js";
+import { ChatbotRoutes } from "./modules/chatbot/chatbot.route.js";
 
 const app = express();
 
@@ -121,11 +121,11 @@ app.get("/", (req, res) => {
   });
 });
 
-app.use("/api/auth", authRoutes);
-app.use("/api/users", userRoutes);
-app.use("/api/donation-requests", donationRoutes);
-app.use("/api/funding", fundingRoutes);
-app.use("/api/stats", statsRoutes);
-app.use("/api/chatbot", chatbotRoutes);
+app.use("/api/auth", AuthRoutes);
+app.use("/api/users", UserRoutes);
+app.use("/api/donation-requests", DonationRequestRoutes);
+app.use("/api/funding", FundingRoutes);
+app.use("/api/stats", StatsRoutes);
+app.use("/api/chatbot", ChatbotRoutes);
 
 export default app;
